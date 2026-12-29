@@ -31,9 +31,8 @@ import android.widget.Toast;
 
 import org.json.JSONObject;
 
-import androidx.appcompat.app.AppCompatActivity;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends android.app.Activity {
 
     private static final String SITE = "https://mudakara-9ah.pages.dev/";
     private WebView web;
@@ -118,7 +117,11 @@ public class MainActivity extends AppCompatActivity {
         root.addView(web, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
-        root.addView(buildBar());
+        FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT);
+        blp.gravity = Gravity.BOTTOM;
+        blp.setMargins(dp(10), 0, dp(10), dp(12));
+        root.addView(buildBar(), blp);
         setContentView(root);
     }
 
@@ -156,21 +159,18 @@ public class MainActivity extends AppCompatActivity {
         plp.setMarginStart(dp(8));
         bar.addView(perm, plp);
 
-        FrameLayout wrap = new FrameLayout(this);
-        FrameLayout.LayoutParams wlp = new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT);
-        wlp.gravity = Gravity.BOTTOM;
-        wlp.setMargins(dp(10), 0, dp(10), dp(12));
-        wrap.addView(bar, new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT));
+        LinearLayout wrap = new LinearLayout(this);
+        wrap.setOrientation(LinearLayout.VERTICAL);
+        wrap.addView(bar, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
         status = new TextView(this);
         status.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         status.setTextColor(Color.parseColor("#8A97A8"));
         status.setGravity(Gravity.CENTER);
         status.setPadding(0, dp(4), 0, 0);
-        wrap.addView(status, new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT));
+        wrap.addView(status, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         return wrap;
     }
 

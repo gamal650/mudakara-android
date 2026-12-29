@@ -27,10 +27,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import androidx.appcompat.app.AppCompatActivity;
 
 /** Pick the apps that get covered while a study session runs. */
-public class AppPickerActivity extends AppCompatActivity {
+public class AppPickerActivity extends android.app.Activity {
 
     private static class AppRow {
         String pkg;
