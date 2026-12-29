@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مذاكرة</string>
+    <string name="pick_apps">التطبيقات اللي تتقفل</string>
+    <string name="service_label">قفل تطبيقات مذاكرة</string>
+    <string name="service_summary">يقفل التطبيقات المشتتة وقت المذاكرة</string>
+    <string name="service_description">مذاكرة بيستخدم الخدمة دي عشان يعرف التطبيق اللي مفتوح ويقفل التطبيقات اللي اخترتها وقت المذاكرة. مفيش أي بيانات بتتقرا أو بتتبعت.</string>
+</resources>
