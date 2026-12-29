@@ -168,7 +168,10 @@ public class MainActivity extends android.app.Activity {
         status.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         status.setTextColor(Color.parseColor("#8A97A8"));
         status.setGravity(Gravity.CENTER);
-        status.setPadding(0, dp(4), 0, 0);
+        status.setPadding(0, dp(6), 0, 0);
+        status.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { openBatterySettings(); }
+        });
         wrap.addView(status, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         return wrap;
@@ -223,6 +226,24 @@ public class MainActivity extends android.app.Activity {
         }
     }
 
+    private void openBatterySettings() {
+        try {
+            Intent i = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
+            i.setData(android.net.Uri.parse("package:" + getPackageName()));
+            startActivity(i);
+        } catch (Throwable t) {
+            try { startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); }
+            catch (Throwable ignored) { }
+        }
+    }
+
+    private boolean batteryExempt() {
+        try {
+            android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE);
+            return pm != null && pm.isIgnoringBatteryOptimizations(getPackageName());
+        } catch (Throwable t) { return true; }
+    }
+
     private boolean isAccessibilityOn() {
         try {
             String want = getPackageName() + "/" + GuardAccessibilityService.class.getName();
@@ -251,6 +272,7 @@ public class MainActivity extends android.app.Activity {
                 else if (active) st = "القفل شغال دلوقتي";
                 else if (BlockConfig.autoMode(MainActivity.this)) st = "هيقفل لوحده مع جلسة المذاكرة";
                 else st = "القفل متوقف";
+                if (!batteryExempt()) st = st + " · دوس هنا تمنع النظام يوقفه";
                 status.setText(st);
             }
         });

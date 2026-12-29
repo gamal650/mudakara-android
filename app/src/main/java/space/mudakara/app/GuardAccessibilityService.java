@@ -117,8 +117,10 @@ public class GuardAccessibilityService extends AccessibilityService {
             lp.gravity = Gravity.TOP | Gravity.START;
             wm.addView(overlay, lp);
         } catch (Throwable t) {
+            // the overlay could not be drawn: send the user home instead
             overlay = null;
             overlayPkg = null;
+            try { performGlobalAction(GLOBAL_ACTION_HOME); } catch (Throwable ignored) { }
         }
     }
 
